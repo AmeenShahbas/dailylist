@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_04/login_screen.dart';
 
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
@@ -6,7 +7,10 @@ class StartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(backgroundColor: Colors.black,iconTheme: IconThemeData(color: Colors.white),),
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        iconTheme: IconThemeData(color: Colors.white),
+      ),
       backgroundColor: Colors.black,
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -31,13 +35,19 @@ class StartScreen extends StatelessWidget {
                 fontWeight: FontWeight.w400,
               ),
             ),
-          ),SizedBox(height: 370,),
+          ),
+          SizedBox(height: 370),
           Column(
             children: [
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => LoginScreen()),
+                  );
+                },
                 child: Text(
-                  "LOGINE",
+                  "LOGIN",
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
@@ -51,30 +61,28 @@ class StartScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(5),
                   ),
                 ),
-                
               ),
-              SizedBox(height: 28,),
+              SizedBox(height: 28),
               ElevatedButton(
                 onPressed: () {},
                 child: Text(
                   "CREATE ACCOUNT",
-                  
+
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w400,
-                    
                   ),
                 ),
-                
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.black,minimumSize: Size(327, 48),
-                side: BorderSide(color: Color(0xff8E7CFF),width: 2),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(5),
-                )),
-                
-                
 
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.black,
+                  minimumSize: Size(327, 48),
+                  side: BorderSide(color: Color(0xff8E7CFF), width: 2),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                ),
               ),
             ],
           ),
