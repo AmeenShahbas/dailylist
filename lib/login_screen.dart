@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_04/register_screen.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  bool _ObscureIcon=true;
 
   @override
   Widget build(BuildContext context) {
@@ -49,33 +57,21 @@ class LoginScreen extends StatelessWidget {
             ],
           ),
           SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Padding(padding: EdgeInsets.only(left: 30)),
-              ElevatedButton(
-                onPressed: () {},
-                child: Text(
-                  "Enter Yours User Name ",
 
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w400,
-                  ),
+          Container(
+            width: 500,
+            height: 40,
+            child: TextField(style: TextStyle(color: Colors.white),
+              decoration: InputDecoration(
+                hintText: "Enter Your Username",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
                 ),
-
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xff1D1D1D),
-                  minimumSize: Size(510, 48),
-                  side: BorderSide(color: Color(0xff979797), width: 2),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                ),
+                
               ),
-            ],
+            ),
           ),
+
           SizedBox(height: 25),
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -92,38 +88,29 @@ class LoginScreen extends StatelessWidget {
             ],
           ),
           SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Padding(padding: EdgeInsets.only(left: 30)),
-              ElevatedButton(
-                onPressed: () {},
-                child: Text(
-                  ". . . . . . . . .  ",
 
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+          Container(
+            width: 500,
+            height: 40,
+            child: TextField(style: TextStyle(color: Colors.white),
+              obscureText: _ObscureIcon,
+              decoration: InputDecoration(
+                hintText: "Enter Your Password",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
                 ),
-
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xff1D1D1D),
-                  minimumSize: Size(510, 48),
-                  side: BorderSide(color: Color(0xff979797), width: 2),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(5),
-                  ),
-                ),
+                suffixIcon: IconButton(
+            icon: Icon(_ObscureIcon ? Icons.visibility_off : Icons.visibility),
+            onPressed: () => setState(() => _ObscureIcon = !_ObscureIcon),),
               ),
-            ],
+            ),
           ),
+
           SizedBox(height: 69),
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Padding(padding: EdgeInsets.only(left: 30)),
+              Padding(padding: EdgeInsets.only(left: 60)),
               ElevatedButton(
                 onPressed: () {},
                 child: Text(
@@ -149,9 +136,14 @@ class LoginScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Column(children: [Text("Don't have an account?")]),
-              SizedBox(width: 5,),
+              SizedBox(width: 5),
               InkWell(
-                onTap: () {},
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => RegisterScreen()),
+                  );
+                },
                 child: Text(
                   "Register",
                   style: TextStyle(

@@ -5,7 +5,10 @@ import 'package:flutter_application_04/splash_screen.dart';
 import 'package:flutter_application_04/onboading_screen_2.dart';
 import 'package:flutter_application_04/onboading_screen_3.dart';
 import 'package:flutter_application_04/start_screen.dart';
+import 'package:flutter_application_04/register_screen.dart';
+
+
 
 void main() {
-  runApp(MaterialApp(home: LoginScreen()));
+  runApp(MaterialApp(home:RegisterScreen()));
 }
